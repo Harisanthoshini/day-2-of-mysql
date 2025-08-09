@@ -1,0 +1,499 @@
+mysql> create database
+    -> create database myday2
+    -> create database myday2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'create database myday2
+create database myday2' at line 2
+mysql> create database handson2;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use handson2
+Database changed
+mysql> CREATE TABLE Sales (
+    -> SaleID INT PRIMARY KEY,
+    -> Salesperson VARCHAR(50),
+    -> Region VARCHAR(50),
+    -> Product VARCHAR(50),
+    -> Quantity INT,
+    -> SaleAmount DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Sales (SaleID, Salesperson, Region, Product, Quantity, SaleAmount) VALUES
+    -> (1, &#39;Alice&#39;, &#39;North&#39;, &#39;Laptop&#39;, 1, 1000.00),
+    -> (2, &#39;Bob&#39;, &#39;South&#39;, &#39;Mouse&#39;, 3, 75.00),
+    -> (3, &#39;Alice&#39;, &#39;North&#39;, &#39;Monitor&#39;, 2, 300.00),
+    -> (4, &#39;Charlie&#39;, &#39;East&#39;, &#39;Keyboard&#39;, 1, 50.00),
+    -> (5, &#39;Bob&#39;, &#39;South&#39;, &#39;Monitor&#39;, 1, 150.00),
+    -> (6, &#39;Alice&#39;, &#39;North&#39;, &#39;Mouse&#39;, 2, 50.00),
+    -> (7, &#39;Charlie&#39;, &#39;East&#39;, &#39;Laptop&#39;, 2, 2000.00),
+    -> (8, &#39;David&#39;, &#39;West&#39;, &#39;Laptop&#39;, 1, 1100.00),
+    -> (9, &#39;David&#39;, &#39;West&#39;, &#39;Mouse&#39;, 4, 100.00),
+    -> (10, &#39;Eve&#39;, &#39;South&#39;, &#39;Monitor&#39;, 3, 450.00),
+    -> (11, &#39;Eve&#39;, &#39;South&#39;, &#39;Keyboard&#39;, 2, 100.00),
+    -> (12, &#39;Eve&#39;, &#39;South&#39;, &#39;Mouse&#39;, 1, 25.00),
+    -> (13, &#39;Alice&#39;, &#39;North&#39;, &#39;Keyboard&#39;, 1, 60.00),
+    -> (14, &#39;Bob&#39;, &#39;South&#39;, &#39;Laptop&#39;, 1, 1200.00),
+    -> (15, &#39;Charlie&#39;, &#39;East&#39;, &#39;Mouse&#39;, 2, 50.00);
+    -> INSERT INTO Sales (SaleID, Salesperson, Region, Product, Quantity, SaleAmount) VALUES
+    -> (1, 'Alice', 'North', 'Laptop', 1, 1000.00),
+    -> (2, 'Bob', 'South', 'Mouse', 3, 75.00),
+    -> (3, 'Alice', 'North', 'Monitor', 2, 300.00),
+    -> (4, 'Charlie', 'East', 'Keyboard', 1, 50.00),
+    -> (5, 'Bob', 'South', 'Monitor', 1, 150.00),
+    -> (6, 'Alice', 'North', 'Mouse', 2, 50.00),
+    -> (7, 'Charlie', 'East', 'Laptop', 2, 2000.00),
+    -> (8, 'David', 'West', 'Laptop', 1, 1100.00),
+    -> (9, 'David', 'West', 'Mouse', 4, 100.00),
+    -> (10, 'Eve', 'South', 'Monitor', 3, 450.00),
+    -> (11, 'Eve', 'South', 'Keyboard', 2, 100.00),
+    -> (12, 'Eve', 'South', 'Mouse', 1, 25.00),
+    -> (13, 'Alice', 'North', 'Keyboard', 1, 60.00),
+    -> (14, 'Bob', 'South', 'Laptop', 1, 1200.00),
+    -> (15, 'Charlie', 'East', 'Mouse', 2, 50.00);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '&
+(2, &
+(3, &
+(4, &
+(5, &
+(6, &
+(7, &
+(8, &
+(9, &
+(10, &
+(11, &
+(12, &
+(13, &
+(1' at line 2
+mysql> INSERT INTO Sales (SaleID, Salesperson, Region, Product, Quantity, SaleAmount) VALUES
+    -> (1, 'Alice', 'North', 'Laptop', 1, 1000.00),
+    -> (2, 'Bob', 'South', 'Mouse', 3, 75.00),
+    -> (3, 'Alice', 'North', 'Monitor', 2, 300.00),
+    -> (4, 'Charlie', 'East', 'Keyboard', 1, 50.00),
+    -> (5, 'Bob', 'South', 'Monitor', 1, 150.00),
+    -> (6, 'Alice', 'North', 'Mouse', 2, 50.00),
+    -> (7, 'Charlie', 'East', 'Laptop', 2, 2000.00),
+    -> (8, 'David', 'West', 'Laptop', 1, 1100.00),
+    -> (9, 'David', 'West', 'Mouse', 4, 100.00),
+    -> (10, 'Eve', 'South', 'Monitor', 3, 450.00),
+    -> (11, 'Eve', 'South', 'Keyboard', 2, 100.00),
+    -> (12, 'Eve', 'South', 'Mouse', 1, 25.00),
+    -> (13, 'Alice', 'North', 'Keyboard', 1, 60.00),
+    -> (14, 'Bob', 'South', 'Laptop', 1, 1200.00),
+    -> (15, 'Charlie', 'East', 'Mouse', 2, 50.00);
+Query OK, 15 rows affected (0.03 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> select * from Sales;
++--------+-------------+--------+----------+----------+------------+
+| SaleID | Salesperson | Region | Product  | Quantity | SaleAmount |
++--------+-------------+--------+----------+----------+------------+
+|      1 | Alice       | North  | Laptop   |        1 |    1000.00 |
+|      2 | Bob         | South  | Mouse    |        3 |      75.00 |
+|      3 | Alice       | North  | Monitor  |        2 |     300.00 |
+|      4 | Charlie     | East   | Keyboard |        1 |      50.00 |
+|      5 | Bob         | South  | Monitor  |        1 |     150.00 |
+|      6 | Alice       | North  | Mouse    |        2 |      50.00 |
+|      7 | Charlie     | East   | Laptop   |        2 |    2000.00 |
+|      8 | David       | West   | Laptop   |        1 |    1100.00 |
+|      9 | David       | West   | Mouse    |        4 |     100.00 |
+|     10 | Eve         | South  | Monitor  |        3 |     450.00 |
+|     11 | Eve         | South  | Keyboard |        2 |     100.00 |
+|     12 | Eve         | South  | Mouse    |        1 |      25.00 |
+|     13 | Alice       | North  | Keyboard |        1 |      60.00 |
+|     14 | Bob         | South  | Laptop   |        1 |    1200.00 |
+|     15 | Charlie     | East   | Mouse    |        2 |      50.00 |
++--------+-------------+--------+----------+----------+------------+
+15 rows in set (0.01 sec)
+
+mysql> SELECT Salesperson, SUM(Quantity) AS TotalQuantity
+    -> FROM Sales
+    -> GROUP BY Salesperson;
++-------------+---------------+
+| Salesperson | TotalQuantity |
++-------------+---------------+
+| Alice       |             6 |
+| Bob         |             5 |
+| Charlie     |             5 |
+| David       |             5 |
+| Eve         |             6 |
++-------------+---------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT Salesperson, SUM(Quantity) AS TotalQuantity
+    -> FROM Sales
+    -> GROUP BY Salesperson
+    -> HAVING SUM(Quantity) > 5;
++-------------+---------------+
+| Salesperson | TotalQuantity |
++-------------+---------------+
+| Alice       |             6 |
+| Eve         |             6 |
++-------------+---------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT Salesperson, COUNT(ProductID) AS ProductsSold
+    -> FROM Sales
+    -> GROUP BY Salesperson;
+ERROR 1054 (42S22): Unknown column 'ProductID' in 'field list'
+mysql> ^C
+mysql> SELECT salesperson, COUNT(product) AS products_sold
+    -> FROM sales
+    -> GROUP BY salesperson;
++-------------+---------------+
+| salesperson | products_sold |
++-------------+---------------+
+| Alice       |             4 |
+| Bob         |             3 |
+| Charlie     |             3 |
+| David       |             2 |
+| Eve         |             3 |
++-------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT region, SUM(quantity * price) AS total_sales
+    -> FROM sales
+    -> GROUP BY region
+    -> HAVING SUM(quantity * price) > 1000;
+ERROR 1054 (42S22): Unknown column 'price' in 'field list'
+mysql> SELECT region, SUM(amount) AS total_sales
+    -> FROM sales
+    -> GROUP BY region
+    -> HAVING SUM(amount) > 1000;
+ERROR 1054 (42S22): Unknown column 'amount' in 'field list'
+mysql> SELECT s.region, SUM(s.quantity * p.price) AS total_sales
+    -> FROM sales s
+    -> JOIN products p ON s.productid = p.productid
+    -> GROUP BY s.region
+    -> HAVING SUM(s.quantity * p.price) > 1000;
+ERROR 1146 (42S02): Table 'handson2.products' doesn't exist
+mysql> SELECT Region, SUM(SaleAmount) AS TotalSales
+    -> FROM Sales
+    -> GROUP BY Region
+    -> HAVING SUM(SaleAmount) > 1000;
++--------+------------+
+| Region | TotalSales |
++--------+------------+
+| North  |    1410.00 |
+| South  |    2000.00 |
+| East   |    2100.00 |
+| West   |    1200.00 |
++--------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Salesperson, COUNT(*) AS TransactionCount
+    -> FROM Sales
+    -> GROUP BY Salesperson
+    -> HAVING COUNT(*) > 2;
++-------------+------------------+
+| Salesperson | TransactionCount |
++-------------+------------------+
+| Alice       |                4 |
+| Bob         |                3 |
+| Charlie     |                3 |
+| Eve         |                3 |
++-------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Product, SUM(Quantity * UnitPrice) AS TotalSales
+    -> FROM Sales
+    -> GROUP BY Product
+    -> HAVING SUM(Quantity * UnitPrice) > 500;
+ERROR 1054 (42S22): Unknown column 'UnitPrice' in 'field list'
+mysql> SELECT
+    ->     Product,
+    ->     SUM(Quantity * Price) AS TotalSales
+    -> FROM Sales
+    -> GROUP BY Product
+    -> HAVING SUM(Quantity * Price) > 500;
+ERROR 1054 (42S22): Unknown column 'Price' in 'field list'
+mysql> SELECT Product,
+    ->        SUM(SaleAmount) AS TotalSales
+    -> FROM Sales
+    -> GROUP BY Product
+    -> HAVING SUM(SaleAmount) > 500
+    -> ORDER BY TotalSales DESC;
++---------+------------+
+| Product | TotalSales |
++---------+------------+
+| Laptop  |    5300.00 |
+| Monitor |     900.00 |
++---------+------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT Product,
+    ->        Region,
+    ->        SUM(Quantity) AS TotalQuantity
+    -> FROM Sales
+    -> GROUP BY Product, Region
+    -> ORDER BY Product, Region;
++----------+--------+---------------+
+| Product  | Region | TotalQuantity |
++----------+--------+---------------+
+| Keyboard | East   |             1 |
+| Keyboard | North  |             1 |
+| Keyboard | South  |             2 |
+| Laptop   | East   |             2 |
+| Laptop   | North  |             1 |
+| Laptop   | South  |             1 |
+| Laptop   | West   |             1 |
+| Monitor  | North  |             2 |
+| Monitor  | South  |             4 |
+| Mouse    | East   |             2 |
+| Mouse    | North  |             2 |
+| Mouse    | South  |             4 |
+| Mouse    | West   |             4 |
++----------+--------+---------------+
+13 rows in set (0.01 sec)
+
+mysql> SELECT SalesPerson,
+    ->        COUNT(DISTINCT Product) AS ProductTypesSold
+    -> FROM Sales
+    -> GROUP BY SalesPerson
+    -> HAVING COUNT(DISTINCT Product) > 1;
++-------------+------------------+
+| SalesPerson | ProductTypesSold |
++-------------+------------------+
+| Alice       |                4 |
+| Bob         |                3 |
+| Charlie     |                3 |
+| David       |                2 |
+| Eve         |                3 |
++-------------+------------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT Region,
+    ->        Product,
+    ->        AVG(Quantity) AS AvgQuantity
+    -> FROM Sales
+    -> GROUP BY Region, Product
+    -> HAVING AVG(Quantity) > 1;
++--------+----------+-------------+
+| Region | Product  | AvgQuantity |
++--------+----------+-------------+
+| South  | Mouse    |      2.0000 |
+| North  | Monitor  |      2.0000 |
+| South  | Monitor  |      2.0000 |
+| North  | Mouse    |      2.0000 |
+| East   | Laptop   |      2.0000 |
+| West   | Mouse    |      4.0000 |
+| South  | Keyboard |      2.0000 |
+| East   | Mouse    |      2.0000 |
++--------+----------+-------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT Salesperson,
+    ->        SUM(Quantity * Price) AS TotalSaleAmount
+    -> FROM Sales
+    -> GROUP BY Salesperson
+    -> HAVING SUM(Quantity * Price) BETWEEN 500 AND 1500;
+ERROR 1054 (42S22): Unknown column 'Price' in 'field list'
+mysql> SELECT ProductID,
+    ->        SUM(Quantity) AS TotalUnitsSold
+    -> FROM Sales
+    -> GROUP BY ProductID
+    -> HAVING SUM(Quantity) > 3;
+ERROR 1054 (42S22): Unknown column 'ProductID' in 'field list'
+mysql> SELECT Salesperson,
+    ->        SUM(SaleAmount) AS TotalSales
+    -> FROM Sales
+    -> GROUP BY Salesperson
+    -> HAVING SUM(SaleAmount) BETWEEN 500 AND 1500
+    -> ORDER BY TotalSales DESC;
++-------------+------------+
+| Salesperson | TotalSales |
++-------------+------------+
+| Bob         |    1425.00 |
+| Alice       |    1410.00 |
+| David       |    1200.00 |
+| Eve         |     575.00 |
++-------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Product,
+    ->        SUM(Quantity) AS TotalUnitsSold
+    -> FROM Sales
+    -> GROUP BY Product
+    -> HAVING SUM(Quantity) > 3
+    -> ORDER BY TotalUnitsSold DESC;
++----------+----------------+
+| Product  | TotalUnitsSold |
++----------+----------------+
+| Mouse    |             12 |
+| Monitor  |              6 |
+| Laptop   |              5 |
+| Keyboard |              4 |
++----------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT Salesperson
+    -> FROM Sales
+    -> WHERE Product = 'Laptop';
++-------------+
+| Salesperson |
++-------------+
+| Alice       |
+| Charlie     |
+| David       |
+| Bob         |
++-------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     Salesperson,
+    ->     Region,
+    ->     SUM(Quantity * Price) AS TotalSaleAmount
+    -> FROM Sales
+    -> GROUP BY Salesperson, Region
+    -> HAVING SUM(Quantity * Price) > 500;
+ERROR 1054 (42S22): Unknown column 'Price' in 'field list'
+mysql> SELECT
+    ->     Salesperson,
+    ->     Region,
+    ->     SUM(Quantity * Price) AS TotalSaleAmount
+    -> FROM Sales
+    -> GROUP BY Salesperson, Region
+    -> HAVING SUM(Quantity * Price) > 500;
+ERROR 1054 (42S22): Unknown column 'Price' in 'field list'
+mysql> SELECT
+    ->     Salesperson,
+    ->     Region,
+    ->     SUM(Quantity * Price) AS TotalSaleAmount
+    -> FROM Sales
+    -> GROUP BY Salesperson, Region
+    -> HAVING SUM(Quantity * Price) > 500;
+ERROR 1054 (42S22): Unknown column 'Price' in 'field list'
+mysql> ^C
+mysql> DESCRIBE Sales;
++-------------+---------------+------+-----+---------+-------+
+| Field       | Type          | Null | Key | Default | Extra |
++-------------+---------------+------+-----+---------+-------+
+| SaleID      | int           | NO   | PRI | NULL    |       |
+| Salesperson | varchar(50)   | YES  |     | NULL    |       |
+| Region      | varchar(50)   | YES  |     | NULL    |       |
+| Product     | varchar(50)   | YES  |     | NULL    |       |
+| Quantity    | int           | YES  |     | NULL    |       |
+| SaleAmount  | decimal(10,2) | YES  |     | NULL    |       |
++-------------+---------------+------+-----+---------+-------+
+6 rows in set (0.05 sec)
+
+mysql> SHOW CREATE TABLE Sales;
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                                                                                                                               |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Sales | CREATE TABLE `sales` (
+  `SaleID` int NOT NULL,
+  `Salesperson` varchar(50) DEFAULT NULL,
+  `Region` varchar(50) DEFAULT NULL,
+  `Product` varchar(50) DEFAULT NULL,
+  `Quantity` int DEFAULT NULL,
+  `SaleAmount` decimal(10,2) DEFAULT NULL,
+  PRIMARY KEY (`SaleID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM Sales;
++----------+
+| COUNT(*) |
++----------+
+|       15 |
++----------+
+1 row in set (0.04 sec)
+
+mysql> SELECT Salesperson, Region
+    -> FROM sales
+    -> GROUP BY Salesperson, Region
+    -> HAVING COUNT(DISTINCT Product) >= 2;
++-------------+--------+
+| Salesperson | Region |
++-------------+--------+
+| Alice       | North  |
+| Bob         | South  |
+| Charlie     | East   |
+| David       | West   |
+| Eve         | South  |
++-------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT Product
+    -> FROM sales
+    -> GROUP BY Product
+    -> HAVING COUNT(DISTINCT Region) > 1;
++----------+
+| Product  |
++----------+
+| Keyboard |
+| Laptop   |
+| Monitor  |
+| Mouse    |
++----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Product, COUNT(*) AS SalesCount
+    -> FROM sales
+    -> GROUP BY Product
+    -> HAVING COUNT(*) >= 2;
++----------+------------+
+| Product  | SalesCount |
++----------+------------+
+| Laptop   |          4 |
+| Mouse    |          5 |
+| Monitor  |          3 |
+| Keyboard |          3 |
++----------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Salesperson, Region, SUM(Quantity) AS TotalQuantity
+    -> FROM sales
+    -> GROUP BY Salesperson, Region
+    -> ORDER BY Salesperson, Region;
++-------------+--------+---------------+
+| Salesperson | Region | TotalQuantity |
++-------------+--------+---------------+
+| Alice       | North  |             6 |
+| Bob         | South  |             5 |
+| Charlie     | East   |             5 |
+| David       | West   |             5 |
+| Eve         | South  |             6 |
++-------------+--------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT Salesperson,
+    ->        COUNT(*) AS TransactionCount,
+    ->        SUM(SaleAmount) AS TotalSales
+    -> FROM Sales
+    -> GROUP BY Salesperson
+    -> HAVING COUNT(*) > 3 AND SUM(SaleAmount) > 1000;
++-------------+------------------+------------+
+| Salesperson | TransactionCount | TotalSales |
++-------------+------------------+------------+
+| Alice       |                4 |    1410.00 |
++-------------+------------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT Region, AVG(SaleAmount) AS AvgSaleAmount
+    -> FROM Sales
+    -> GROUP BY Region
+    -> HAVING AVG(SaleAmount) > 200;
++--------+---------------+
+| Region | AvgSaleAmount |
++--------+---------------+
+| North  |    352.500000 |
+| South  |    333.333333 |
+| East   |    700.000000 |
+| West   |    600.000000 |
++--------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Region, Product, SUM(Quantity) AS TotalQuantity
+    -> FROM Sales
+    -> GROUP BY Region, Product
+    -> HAVING SUM(Quantity) > 3;
++--------+---------+---------------+
+| Region | Product | TotalQuantity |
++--------+---------+---------------+
+| South  | Mouse   |             4 |
+| South  | Monitor |             4 |
+| West   | Mouse   |             4 |
++--------+---------+---------------+
+3 rows in set (0.00 sec)
